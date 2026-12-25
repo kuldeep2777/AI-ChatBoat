@@ -1,0 +1,7 @@
+.env
+users.json
+student_data.json
+__pycache__/
+.venv/
+venv/
+*.pyc
