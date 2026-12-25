@@ -172,8 +172,14 @@ def reset_student_session():
 # ==========================================
 
 load_dotenv()
+
 api_key = os.getenv("GEMINI_API_KEY")
 
+try:
+    if "GEMINI_API_KEY" in st.secrets:
+        api_key = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    pass
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -193,7 +199,8 @@ if "user_name" not in st.session_state:
 
 if "user_email" not in st.session_state:
     st.session_state.user_email = ""
-
+if "user_id" not in st.session_state:
+    st.session_state.user_id = ""
 # ==========================================
 # LIGHT THEME CSS
 # ==========================================
@@ -325,6 +332,7 @@ st.divider()
 # SIDEBAR
 # ==========================================
 
+
 with st.sidebar:
 
     st.title("👋 Welcome!")
@@ -338,6 +346,7 @@ with st.sidebar:
         st.session_state.logged_in = False
         st.session_state.user_name = ""
         st.session_state.user_email = ""
+        st.session_state.user_id = ""
         st.session_state.active_user_email = ""
 
         st.rerun()
